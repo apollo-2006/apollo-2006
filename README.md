@@ -68,7 +68,7 @@ already have fixes and became Vulkan CTS tickets.
 - **[mesa#16379](https://gitlab.freedesktop.org/mesa/mesa/-/issues/16379)** &nbsp; RADV segfaulted creating a result-status-only query pool without a video profile
 
 <details>
-<summary><b>42 more pull requests</b></summary>
+<summary><b>44 more pull requests</b></summary>
 <br>
 
 <table>
@@ -183,6 +183,14 @@ already have fixes and became Vulkan CTS tickets.
 <tr>
 <td valign="top"><a href="https://github.com/lemonade-sdk/lemonade/pull/3611"><b>lemonade&nbsp;#3611</b></a><br><a href="https://github.com/lemonade-sdk/lemonade/pull/3611"><img src="https://img.shields.io/github/pulls/detail/state/lemonade-sdk/lemonade/3611?style=flat-square&label=" alt="pull request state"></a></td>
 <td valign="top">embedding requests over 512 tokens failed with a 500 under an 8192 token context: an embedding model is non causal, so the micro batch is the real ceiling and it was left at the default. <a href="https://github.com/lemonade-sdk/lemonade/issues/3591">found it</a></td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/lemonade-sdk/lemonade/pull/3673"><b>lemonade&nbsp;#3673</b></a><br><a href="https://github.com/lemonade-sdk/lemonade/pull/3673"><img src="https://img.shields.io/github/pulls/detail/state/lemonade-sdk/lemonade/3673?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">model search on a repo with nothing pullable returned a 500 and filled the server log with errors. now a 400 and a warning</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/lemonade-sdk/lemonade/pull/3674"><b>lemonade&nbsp;#3674</b></a><br><a href="https://github.com/lemonade-sdk/lemonade/pull/3674"><img src="https://img.shields.io/github/pulls/detail/state/lemonade-sdk/lemonade/3674?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">the GUI3 desktop app panicked at launch on Windows: a symlinked icon became a 32-byte text file on Windows checkouts</td>
 </tr>
 <tr>
 <td valign="top"><a href="https://github.com/ggml-org/whisper.cpp/pull/4064"><b>whisper.cpp&nbsp;#4064</b></a><br><a href="https://github.com/ggml-org/whisper.cpp/pull/4064"><img src="https://img.shields.io/github/pulls/detail/state/ggml-org/whisper.cpp/4064?style=flat-square&label=" alt="pull request state"></a></td>
