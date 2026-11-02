@@ -24,7 +24,7 @@ somewhere to start.
 
 ## upstream
 
-**28 pull requests merged** into the Vulkan validation layers, SPIRV-Tools, glslang, Mesa, wgpu, whisper.cpp, llama.cpp and lemonade, and
+**34 pull requests merged** into the Vulkan validation layers, SPIRV-Tools, SPIRV-Cross, glslang, Mesa, wgpu, whisper.cpp, llama.cpp and lemonade, and
 driver bugs reported to Mesa that RADV developers have picked up. Most started as a bug I found, reported
 and then fixed myself, with sanitizers, Miri or the validation layers. The badges show each one's live state,
 and [abirdeol.tech/work](https://abirdeol.tech/work) has the reasoning behind each.
@@ -68,7 +68,7 @@ already have fixes and became Vulkan CTS tickets.
 - **[mesa#16379](https://gitlab.freedesktop.org/mesa/mesa/-/issues/16379)** &nbsp; RADV segfaulted creating a result-status-only query pool without a video profile
 
 <details>
-<summary><b>37 more pull requests</b></summary>
+<summary><b>42 more pull requests</b></summary>
 <br>
 
 <table>
@@ -125,6 +125,10 @@ already have fixes and became Vulkan CTS tickets.
 <td valign="top">indirect copies into 3D images never checked their depth or block depth, a TODO in the layer. fixes <a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/issues/11332">#11332</a></td>
 </tr>
 <tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13607"><b>Vulkan-ValidationLayers&nbsp;#13607</b></a><br><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13607"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/Vulkan-ValidationLayers/13607?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">one test wrote past the end of a reserved but empty vector, so GCC 16 debug builds aborted the whole suite. found while testing #13572</td>
+</tr>
+<tr>
 <td valign="top"><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/6996"><b>SPIRV-Tools&nbsp;#6996</b></a><br><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/6996"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/SPIRV-Tools/6996?style=flat-square&label=" alt="pull request state"></a></td>
 <td valign="top">dead code elimination deleted constants only used by <code>OpMemberDecorateIdEXT</code>, leaving the decoration pointing at nothing. six glslang descriptor heap shaders now validate</td>
 </tr>
@@ -147,6 +151,22 @@ already have fixes and became Vulkan CTS tickets.
 <tr>
 <td valign="top"><a href="https://github.com/KhronosGroup/SPIRV-Cross/pull/2708"><b>SPIRV-Cross&nbsp;#2708</b></a><br><a href="https://github.com/KhronosGroup/SPIRV-Cross/pull/2708"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/SPIRV-Cross/2708?style=flat-square&label=" alt="pull request state"></a></td>
 <td valign="top">a struct pointing to itself through a <code>buffer_reference</code> sent SPIRV-Cross into two infinite recursions</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/SPIRV-Cross/pull/2729"><b>SPIRV-Cross&nbsp;#2729</b></a><br><a href="https://github.com/KhronosGroup/SPIRV-Cross/pull/2729"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/SPIRV-Cross/2729?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">a long vector sized by a spec constant came back as <code>coopvecNV</code>, because the two types share an opcode</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/8982"><b>DirectXShaderCompiler&nbsp;#8982</b></a><br><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/8982"><img src="https://img.shields.io/github/pulls/detail/state/microsoft/DirectXShaderCompiler/8982?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">a mesh output struct containing another struct crashed the SPIR-V backend. fixes <a href="https://github.com/microsoft/DirectXShaderCompiler/issues/7340">#7340</a> and <a href="https://github.com/microsoft/DirectXShaderCompiler/issues/8475">#8475</a></td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/9073"><b>DirectXShaderCompiler&nbsp;#9073</b></a><br><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/9073"><img src="https://img.shields.io/github/pulls/detail/state/microsoft/DirectXShaderCompiler/9073?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">a non-bool <code>SV_CullPrimitive</code> produced invalid SPIR-V and a "please file a bug report" fatal error. now it is a normal compile error, like DXIL</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/9088"><b>DirectXShaderCompiler&nbsp;#9088</b></a><br><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/9088"><img src="https://img.shields.io/github/pulls/detail/state/microsoft/DirectXShaderCompiler/9088?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">a pixel shader reading <code>SV_CullPrimitive</code> was mapped to a mesh-only built-in. it is now 0, like DXIL. fixes <a href="https://github.com/microsoft/DirectXShaderCompiler/issues/9084">#9084</a></td>
 </tr>
 <tr>
 <td valign="top"><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13209"><b>Vulkan-ValidationLayers&nbsp;#13209</b></a><br><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13209"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/Vulkan-ValidationLayers/13209?style=flat-square&label=" alt="pull request state"></a></td>
