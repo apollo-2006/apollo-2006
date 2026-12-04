@@ -24,7 +24,7 @@ somewhere to start.
 
 ## upstream
 
-**34 pull requests merged** into the Vulkan validation layers, SPIRV-Tools, SPIRV-Cross, glslang, Mesa, wgpu, whisper.cpp, llama.cpp and lemonade, and
+**52 pull requests merged** into the Vulkan validation layers, SPIRV-Tools, SPIRV-Cross, glslang, Mesa, wgpu, DirectXShaderCompiler, whisper.cpp, llama.cpp, lemonade and tokenizers, and
 driver bugs reported to Mesa that RADV developers have picked up. Most started as a bug I found, reported
 and then fixed myself, with sanitizers, Miri or the validation layers. The badges show each one's live state,
 and [abirdeol.tech/work](https://abirdeol.tech/work) has the reasoning behind each.
@@ -60,18 +60,71 @@ and [abirdeol.tech/work](https://abirdeol.tech/work) has the reasoning behind ea
 Mesa's GitLab with the exact test, the crash site and the VUID showing the application is valid; two
 already have fixes and became Vulkan CTS tickets.
 
+- **[mesa!46677](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46677)** &nbsp; merged: three out-of-bounds accesses in lavapipe that Spencer Fricke's new validation layer tests caught, from an empty queue family query to a timestamp written past the end of a multiview query pool
 - **[mesa!44818](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/44818)** &nbsp; merged: lavapipe ray tracing loaded the SSBO base pointer from an inactive lane. all 24 shaderRecord CTS tests go from fail to pass
 - **[mesa!45313](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45313)** &nbsp; a computed <code>gl_CullPrimitiveEXT</code> crashed lavapipe at draw. closes <a href="https://gitlab.freedesktop.org/mesa/mesa/-/issues/14376">#14376</a>
-- **[mesa!45314](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45314)** &nbsp; a valid mesh shader that never writes its primitive indices crashed lavapipe
+- **[mesa!45314](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45314)** &nbsp; merged: a valid mesh shader that never writes its primitive indices crashed lavapipe
 - **[mesa#16396](https://gitlab.freedesktop.org/mesa/mesa/-/issues/16396)** &nbsp; the shared Vulkan runtime lowered plain descriptor heap loads as acceleration structure loads, breaking lavapipe and RADV alike. bisected to one commit, with a fix ready
 - **[mesa#16378](https://gitlab.freedesktop.org/mesa/mesa/-/issues/16378)** &nbsp; RADV asserted on device destroy when two queues shared a family but differed in flags
 - **[mesa#16379](https://gitlab.freedesktop.org/mesa/mesa/-/issues/16379)** &nbsp; RADV segfaulted creating a result-status-only query pool without a video profile
 
 <details>
-<summary><b>44 more pull requests</b></summary>
+<summary><b>54 more pull requests</b></summary>
 <br>
 
 <table>
+<tr>
+<td valign="top"><a href="https://github.com/WootingKb/wooting-rgb-sdk/pull/77"><b>wooting-rgb-sdk&nbsp;#77</b></a><br><a href="https://github.com/WootingKb/wooting-rgb-sdk/pull/77"><img src="https://img.shields.io/github/pulls/detail/state/WootingKb/wooting-rgb-sdk/77?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">the RGB SDK reported no keyboard on a Wooting 80HE+ because its USB product ID was missing. found it lighting my own board from Linux</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/9185"><b>DirectXShaderCompiler&nbsp;#9185</b></a><br><a href="https://github.com/microsoft/DirectXShaderCompiler/pull/9185"><img src="https://img.shields.io/github/pulls/detail/state/microsoft/DirectXShaderCompiler/9185?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top"><code>lit()</code> on SPIR-V computed the specular term as <code>n_dot_h * m</code> instead of <code>pow(n_dot_h, m)</code>, and <code>half</code> arguments failed validation</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/7051"><b>SPIRV-Tools&nbsp;#7051</b></a><br><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/7051"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/SPIRV-Tools/7051?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">spirv-opt trapped folding <code>INT64_MIN / -1</code> because it did the division on the host, and folded <code>100 mod -10</code> to <code>-10</code></td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/gfx-rs/wgpu/pull/11108"><b>wgpu&nbsp;#11108</b></a><br><a href="https://github.com/gfx-rs/wgpu/pull/11108"><img src="https://img.shields.io/github/pulls/detail/state/gfx-rs/wgpu/11108?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">naga already handled <code>let</code> bindings of textures and samplers but never advertised <code>texture_and_sampler_let</code>, so shaders requiring it were rejected. flagged from a Firefox bug</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/glslang/pull/4563"><b>glslang&nbsp;#4563</b></a><br><a href="https://github.com/KhronosGroup/glslang/pull/4563"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/glslang/4563?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top"><code>spirv_instruction</code> parameters without a format rejected formatted images like <code>r32ui</code>, though the argument goes straight into the instruction</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13789"><b>Vulkan-ValidationLayers&nbsp;#13789</b></a><br><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13789"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/Vulkan-ValidationLayers/13789?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">a <code>Location</code> on a block with any struct member switched off the whole stage interface check. those members now get real slot checks, and review turned up <code>mat3</code> and <code>dvec3</code> spans that hid mismatches</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/MoltenVK/pull/2930"><b>MoltenVK&nbsp;#2930</b></a><br><a href="https://github.com/KhronosGroup/MoltenVK/pull/2930"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/MoltenVK/2930?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top"><code>vkCmdClearAttachments()</code> sent integer clear colors as <code>float4</code>, so values above 2^24 lost their low bits. 66 of 66 format and value pairs now match <code>vkCmdClearColorImage()</code> on an M4</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/SPIRV-Cross/pull/2761"><b>SPIRV-Cross&nbsp;#2761</b></a><br><a href="https://github.com/KhronosGroup/SPIRV-Cross/pull/2761"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/SPIRV-Cross/2761?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">whole-array <code>gl_ClipDistance</code> stores in Metal mesh shaders came out as plain assignments, because mesh outputs live in threadgroup memory</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/SPIRV-Cross/pull/2745"><b>SPIRV-Cross&nbsp;#2745</b></a><br><a href="https://github.com/KhronosGroup/SPIRV-Cross/pull/2745"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/SPIRV-Cross/2745?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">GLSL output below 4.30 used storage blocks without requiring <code>GL_ARB_shader_storage_buffer_object</code>, so it did not compile</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13753"><b>Vulkan-ValidationLayers&nbsp;#13753</b></a><br><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13753"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/Vulkan-ValidationLayers/13753?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">GPU-AV reported false data races after Subgroup scope barriers, like Slang's <code>GroupMemoryBarrierWithWaveSync</code></td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/7035"><b>SPIRV-Tools&nbsp;#7035</b></a><br><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/7035"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/SPIRV-Tools/7035?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">the validator looked through pointers for 8 and 16 bit types, so a pointer to <code>half4</code> wanted <code>StoragePushConstant16</code></td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13709"><b>Vulkan-ValidationLayers&nbsp;#13709</b></a><br><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13709"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/Vulkan-ValidationLayers/13709?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">layout errors for descriptor array elements the shader never touches, now skipped with the same static access check layout tracking already used</td>
+</tr>
+<tr>
+<td valign="top"><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13646"><b>Vulkan-ValidationLayers&nbsp;#13646</b></a><br><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13646"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/Vulkan-ValidationLayers/13646?style=flat-square&label=" alt="pull request state"></a></td>
+<td valign="top">closed a three year old layout report with a positive test, plus a check that removing the barrier still trips the error</td>
+</tr>
 <tr>
 <td valign="top"><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13430"><b>Vulkan-ValidationLayers&nbsp;#13430</b></a><br><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13430"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/Vulkan-ValidationLayers/13430?style=flat-square&label=" alt="pull request state"></a></td>
 <td valign="top">memory imported from an fd on Linux was reported under the Win32 import VUID. the error now names the import struct that was actually used</td>
@@ -127,10 +180,6 @@ already have fixes and became Vulkan CTS tickets.
 <tr>
 <td valign="top"><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13607"><b>Vulkan-ValidationLayers&nbsp;#13607</b></a><br><a href="https://github.com/KhronosGroup/Vulkan-ValidationLayers/pull/13607"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/Vulkan-ValidationLayers/13607?style=flat-square&label=" alt="pull request state"></a></td>
 <td valign="top">one test wrote past the end of a reserved but empty vector, so GCC 16 debug builds aborted the whole suite. found while testing #13572</td>
-</tr>
-<tr>
-<td valign="top"><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/6996"><b>SPIRV-Tools&nbsp;#6996</b></a><br><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/6996"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/SPIRV-Tools/6996?style=flat-square&label=" alt="pull request state"></a></td>
-<td valign="top">dead code elimination deleted constants only used by <code>OpMemberDecorateIdEXT</code>, leaving the decoration pointing at nothing. six glslang descriptor heap shaders now validate</td>
 </tr>
 <tr>
 <td valign="top"><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/6990"><b>SPIRV-Tools&nbsp;#6990</b></a><br><a href="https://github.com/KhronosGroup/SPIRV-Tools/pull/6990"><img src="https://img.shields.io/github/pulls/detail/state/KhronosGroup/SPIRV-Tools/6990?style=flat-square&label=" alt="pull request state"></a></td>
@@ -209,10 +258,6 @@ already have fixes and became Vulkan CTS tickets.
 <td valign="top">a malformed BPE merge list produced invalid UTF-8 through <code>from_utf8_unchecked</code>; the fix removes the unsafe block</td>
 </tr>
 <tr>
-<td valign="top"><a href="https://github.com/espeak-ng/espeak-ng/pull/2530"><b>espeak-ng&nbsp;#2530</b></a><br><a href="https://github.com/espeak-ng/espeak-ng/pull/2530"><img src="https://img.shields.io/github/pulls/detail/state/espeak-ng/espeak-ng/2530?style=flat-square&label=" alt="pull request state"></a></td>
-<td valign="top">an unsigned subtraction read before a heap string on ordinary voice selection, on nearly every run, found under UBSan</td>
-</tr>
-<tr>
 <td valign="top"><a href="https://github.com/espeak-ng/espeak-ng/pull/2537"><b>espeak-ng&nbsp;#2537</b></a><br><a href="https://github.com/espeak-ng/espeak-ng/pull/2537"><img src="https://img.shields.io/github/pulls/detail/state/espeak-ng/espeak-ng/2537?style=flat-square&label=" alt="pull request state"></a></td>
 <td valign="top">a zero length phoneme data file crashed the process through a NULL buffer no caller checked</td>
 </tr>
@@ -227,10 +272,6 @@ already have fixes and became Vulkan CTS tickets.
 <tr>
 <td valign="top"><a href="https://github.com/ggml-org/llama.cpp/pull/28462"><b>llama.cpp&nbsp;#28462</b></a><br><a href="https://github.com/ggml-org/llama.cpp/pull/28462"><img src="https://img.shields.io/github/pulls/detail/state/ggml-org/llama.cpp/28462?style=flat-square&label=" alt="pull request state"></a></td>
 <td valign="top">a release tarball unpacked inside any other git repository stamped that repository's commit into <code>--version</code></td>
-</tr>
-<tr>
-<td valign="top"><a href="https://github.com/espeak-ng/espeak-ng/pull/2529"><b>espeak-ng&nbsp;#2529</b></a><br><a href="https://github.com/espeak-ng/espeak-ng/pull/2529"><img src="https://img.shields.io/github/pulls/detail/state/espeak-ng/espeak-ng/2529?style=flat-square&label=" alt="pull request state"></a></td>
-<td valign="top"><code>-Wimplicit-fallthrough</code> for the thousand line language table, where a missing <code>break</code> silently gives one language another's settings</td>
 </tr>
 <tr>
 <td valign="top"><a href="https://github.com/ggml-org/whisper.cpp/pull/4047"><b>whisper.cpp&nbsp;#4047</b></a><br><a href="https://github.com/ggml-org/whisper.cpp/pull/4047"><img src="https://img.shields.io/github/pulls/detail/state/ggml-org/whisper.cpp/4047?style=flat-square&label=" alt="pull request state"></a></td>
